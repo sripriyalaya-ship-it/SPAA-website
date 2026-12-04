@@ -1,15 +1,18 @@
 // ======= EDIT YOUR WEBSITE CONTENT HERE =======
-// Anything marked [PLACEHOLDER] must be replaced with real academy information.
-export const theme = { violet: '#282236', rose: '#C65D78', gold: '#E8C76F', white: '#F7F6F1' } // also in src/styles/main.css
+export const theme = { violet: '#30213F', rose: '#A88AAB', gold: '#F3D86B', white: '#FFF9E8' }
 
-const PH = '/images/gallery/placeholder.svg' // replace with e.g. '/images/gallery/cultural-performance-01.webp'
-
+const PH = '/images/gallery/placeholder.svg'
 export const academy = {
-  name: 'Sri Priyalaya Arts Academy', short: 'SPAA', logo: '/images/logo/spaa-logo.svg',
+  name: 'Sri Priyalaya Arts Academy', short: '',
+  logo: '/images/logo/spaa-logo.svg',
   hero: '/images/hero/academy-hero.svg',
   headline: 'Where Tradition Finds Its Voice',
   intro: '[PLACEHOLDER] A short welcome message about the academy.',
   introPhoto: PH,
+  established: 'Since 1996',
+  founder: 'Smt. Supriya Ravikumar',
+  qualifications: 'M.F.A., M.Phil., (Ph.D.) Bharatanatyam',
+  designation: 'Artistic Director & Managing Trustee',
 }
 export const about = {
   history: '[PLACEHOLDER] Background and history of the academy.',
@@ -34,13 +37,12 @@ export const gallery = [
   { src: PH, thumb: PH, alt: 'Demo image – replace', category: 'Annual Celebrations' },
   { src: PH, thumb: PH, alt: 'Demo image – replace', category: 'Workshops' },
 ]
-// YouTube video IDs (the part after v=). Loads only when clicked.
 export const videos: { id: string; title: string }[] = []
 export const events = [
   { title: '[PLACEHOLDER] Event title', date: '[Date]', description: 'Describe the event.', photo: PH, info: '' },
 ]
 export const contact = {
-  address: '[PLACEHOLDER] Academy address', phone: '', email: '', whatsapp: '', // whatsapp: digits with country code, e.g. 919876543210
-  mapsUrl: '', // paste Google Maps link
-  social: [] as { label: string; url: string }[], // e.g. { label: 'Instagram', url: 'https://...' }
+  address: '[PLACEHOLDER] Academy address', phone: '9994534222', email: 'sripriyalaya@gmail.com', whatsapp: '919994532222',
+  mapsUrl: '',
+  social: [] as { label: string; url: string }[],
 }
