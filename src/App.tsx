@@ -56,13 +56,13 @@ export default function App() {
 
   const c = contact
   return (<>
-    <header className="hdr"><a href="#home" className="brand"><img src={academy.logo} width="48" height="48" alt="SPAA logo" /><span><b>{academy.name}</b><small>{academy.short}</small></span></a>
+    <header className="hdr"><a href="#home" className="brand"><img src={academy.logo} width="58" height="76" alt="Sri Priyalaya Arts Academy crest" /><span><b>{academy.name}</b><small>{academy.established}</small></span></a>
       <button className="burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
       <nav className={menu ? 'open' : ''}>{nav.map(([id, l]) => <a key={id} href={`#${id}`} className={active === id ? 'on' : ''} onClick={() => setMenu(false)}>{l}</a>)}</nav></header>
     <main>
       <section id="home" className="hero" style={{ backgroundImage: `linear-gradient(115deg,rgba(24,19,37,.82),rgba(40,34,54,.58)),url(${academy.hero})` }}>
         <div className="hero-glow" aria-hidden="true" />
-        <div className="frame"><img src={academy.logo} width="90" height="90" alt="" /><p className="eyebrow">THE ART OF EXPRESSION · THE GRACE OF TRADITION</p><h1>{academy.name}</h1><p className="lead">{academy.headline}</p><p>{academy.intro}</p>
+        <div className="frame"><img src={academy.logo} width="100" height="142" alt="Sri Priyalaya Arts Academy crest" /><p className="eyebrow">{academy.established} · THE ART OF EXPRESSION</p><h1>{academy.name}</h1><p className="lead">{academy.headline}</p><p>{academy.intro}</p><div className="founder-intro"><strong>{academy.founder}</strong><span>{academy.qualifications}</span><span>{academy.designation}</span></div>
           <div className="btns"><a className="btn" href="#about">Explore Our Academy <span aria-hidden="true">↗</span></a><a className="btn ghost" href="#contact">Contact Us</a></div></div></section>
       <div className="ticker" aria-label="Academy disciplines"><div className="ticker-track"><span>BHARATANATYAM <i>✦</i> CULTURE <i>✦</i> CREATIVITY <i>✦</i> TRADITION <i>✦</i> EXPRESSION <i>✦</i> </span><span aria-hidden="true">BHARATANATYAM <i>✦</i> CULTURE <i>✦</i> CREATIVITY <i>✦</i> TRADITION <i>✦</i> EXPRESSION <i>✦</i> </span></div></div>
       <section className="sec intro"><div className="wrap two"><img src={academy.introPhoto} width="600" height="400" loading="lazy" alt="Academy photograph" /><div><Title t="Welcome" /><p>{academy.intro}</p></div></div></section>
@@ -85,7 +85,7 @@ export default function App() {
         <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="contact" /><p hidden><input name="bot-field" /></p>
           <input name="name" placeholder="Your name" required /><input name="email" type="email" placeholder="Email" required /><textarea name="message" rows={4} placeholder="Message" required /><button className="btn">Send Message <span aria-hidden="true">→</span></button></form></div></section>
     </main>
-    <footer className="ftr"><div className="wrap fgrid"><div><img src={academy.logo} width="56" height="56" alt="" /><h3>{academy.name}</h3><p>{academy.intro}</p></div>
+    <footer className="ftr"><div className="wrap fgrid"><div><img src={academy.logo} width="64" height="88" alt="Sri Priyalaya Arts Academy crest" /><h3>{academy.name}</h3><p>{academy.established}</p><p>{academy.founder}<br />{academy.designation}</p></div>
       <div>{nav.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</div>
       <div><p>{c.address}</p>{c.phone && <p>{c.phone}</p>}{c.email && <p>{c.email}</p>}{c.social.map(s => <a key={s.url} href={s.url} rel="noopener">{s.label}</a>)}</div></div>
       <p className="copy">© {new Date().getFullYear()} {academy.name}. All rights reserved.</p></footer>
