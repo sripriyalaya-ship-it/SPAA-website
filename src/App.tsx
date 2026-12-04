@@ -1,94 +1,25 @@
 import { useEffect, useState } from 'react'
 import { academy, about, activities, journey, galleryCategories, gallery, videos, events, contact } from './data/academyContent'
 
-const nav = [['home','Home'],['about','About Us'],['activities','Activities'],['journey','Our Journey'],['gallery','Gallery'],['events','Events'],['contact','Contact Us']]
-const Title = ({ t, light }: { t: string; light?: boolean }) => (<div className={'title' + (light ? ' light' : '')}><h2>{t}</h2><span className="orn">❖</span></div>)
-
-function Video({ id, title }: { id: string; title: string }) {
-  const [on, setOn] = useState(false)
-  return on ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`} title={title} allow="autoplay; encrypted-media" allowFullScreen />
-    : <button className="vid" onClick={() => setOn(true)}>▶ {title}</button>
-}
-
-export default function App() {
-  const [menu, setMenu] = useState(false)
-  const [active, setActive] = useState('home')
-  const [cat, setCat] = useState('All')
-  const [box, setBox] = useState<number | null>(null)
-  const shown = gallery.filter(g => cat === 'All' || g.category === cat)
-
-  useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-40% 0px -55% 0px' })
-    nav.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el) })
-    return () => io.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const targets = document.querySelectorAll('.title,.intro .two > *, .card,.row,.timeline article,.ph,.vid,.filters')
-    const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible')
-        reveal.unobserve(entry.target)
-      }
-    }), { threshold: 0.12, rootMargin: '0px 0px -35px 0px' })
-    targets.forEach(el => { el.classList.add('reveal'); reveal.observe(el) })
-    return () => reveal.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const header = document.querySelector('.hdr')
-    const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 16)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => {
-      if (box === null) return
-      if (e.key === 'Escape') setBox(null)
-      if (e.key === 'ArrowRight') setBox((box + 1) % shown.length)
-      if (e.key === 'ArrowLeft') setBox((box - 1 + shown.length) % shown.length)
-    }
-    window.addEventListener('keydown', k)
-    return () => window.removeEventListener('keydown', k)
-  }, [box, shown.length])
-
-  const c = contact
-  return (<>
-    <header className="hdr"><a href="#home" className="brand"><img src={academy.logo} width="58" height="76" alt="Sri Priyalaya Arts Academy crest" /><span><b>{academy.name}</b><small>{academy.established}</small></span></a>
-      <button className="burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
-      <nav className={menu ? 'open' : ''}>{nav.map(([id, l]) => <a key={id} href={`#${id}`} className={active === id ? 'on' : ''} onClick={() => setMenu(false)}>{l}</a>)}</nav></header>
-    <main>
-      <section id="home" className="hero" style={{ backgroundImage: `linear-gradient(115deg,rgba(24,19,37,.82),rgba(40,34,54,.58)),url(${academy.hero})` }}>
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="frame"><img src={academy.logo} width="100" height="142" alt="Sri Priyalaya Arts Academy crest" /><p className="eyebrow">{academy.established} · THE ART OF EXPRESSION</p><h1>{academy.name}</h1><p className="lead">{academy.headline}</p><p>{academy.intro}</p><div className="founder-intro"><strong>{academy.founder}</strong><span>{academy.qualifications}</span><span>{academy.designation}</span></div>
-          <div className="btns"><a className="btn" href="#about">Explore Our Academy <span aria-hidden="true">↗</span></a><a className="btn ghost" href="#contact">Contact Us</a></div></div></section>
-      <div className="ticker" aria-label="Academy disciplines"><div className="ticker-track"><span>BHARATANATYAM <i>✦</i> CULTURE <i>✦</i> CREATIVITY <i>✦</i> TRADITION <i>✦</i> EXPRESSION <i>✦</i> </span><span aria-hidden="true">BHARATANATYAM <i>✦</i> CULTURE <i>✦</i> CREATIVITY <i>✦</i> TRADITION <i>✦</i> EXPRESSION <i>✦</i> </span></div></div>
-      <section className="sec intro"><div className="wrap two"><img src={academy.introPhoto} width="600" height="400" loading="lazy" alt="Academy photograph" /><div><Title t="Welcome" /><p>{academy.intro}</p></div></div></section>
-      <section id="about" className="sec alt"><div className="wrap"><Title t="About Us" />
-        <div className="grid">{([['Our Story',about.history],['Vision',about.vision],['Mission',about.mission],['Teaching Philosophy',about.philosophy],['Values',about.values],['Artistic Approach',about.approach]] as const).map(([h, t]) => <article key={h} className="card"><span className="card-mark">✦</span><h3>{h}</h3><p>{t}</p></article>)}</div></div></section>
-      <section id="activities" className="sec"><div className="wrap"><Title t="Activities & Classes" />
-        {activities.map((a, i) => <article key={i} className={'row' + (i % 2 ? ' rev' : '')}><div className="row-image"><img src={a.photo} width="600" height="400" loading="lazy" alt={a.name} /></div><div><span className="eyebrow">LEARN · PRACTISE · PERFORM</span><h3>{a.name}</h3><p>{a.description}</p>{a.info && <p className="note">{a.info}</p>}</div></article>)}</div></section>
-      <section id="journey" className="sec dark"><div className="wrap"><Title t="Our Journey & Achievements" light />
-        <div className="timeline">{journey.map((j, i) => <article key={i}><span className="yr">{j.year}</span><h3>{j.title}</h3><p>{j.text}</p><img src={j.photo} width="600" height="400" loading="lazy" alt={j.title} /></article>)}</div></div></section>
-      <section id="gallery" className="sec"><div className="wrap"><Title t="Gallery" />
-        <div className="filters">{['All', ...galleryCategories].map(k => <button key={k} className={cat === k ? 'on' : ''} onClick={() => setCat(k)}>{k}</button>)}</div>
-        <div className="masonry">{shown.map((g, i) => <button key={i} className="ph" onClick={() => setBox(i)}><img src={g.thumb} width="600" height="400" loading="lazy" alt={g.alt} /></button>)}</div>
-        {videos.length > 0 && <div className="vids">{videos.map(v => <Video key={v.id} {...v} />)}</div>}</div></section>
-      <section id="events" className="sec alt"><div className="wrap"><Title t="Events & Updates" />
-        <div className="grid">{events.map((e, i) => <article key={i} className="card"><img src={e.photo} width="600" height="400" loading="lazy" alt={e.title} /><span className="yr">{e.date}</span><h3>{e.title}</h3><p>{e.description}</p>{e.info && <p className="note">{e.info}</p>}</article>)}</div></div></section>
-      <section id="contact" className="sec"><div className="wrap narrow"><Title t="Contact Us" />
-        <p>{c.address}</p>
-        <div className="btns">{c.phone && <a className="btn" href={`tel:${c.phone}`}>Call {c.phone}</a>}{c.email && <a className="btn" href={`mailto:${c.email}`}>{c.email}</a>}
-          {c.whatsapp && <a className="btn" href={`https://wa.me/${c.whatsapp}`}>WhatsApp</a>}{c.mapsUrl && <a className="btn ghost dk" href={c.mapsUrl}>Directions</a>}</div>
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="contact" /><p hidden><input name="bot-field" /></p>
-          <input name="name" placeholder="Your name" required /><input name="email" type="email" placeholder="Email" required /><textarea name="message" rows={4} placeholder="Message" required /><button className="btn">Send Message <span aria-hidden="true">→</span></button></form></div></section>
-    </main>
-    <footer className="ftr"><div className="wrap fgrid"><div><img src={academy.logo} width="64" height="88" alt="Sri Priyalaya Arts Academy crest" /><h3>{academy.name}</h3><p>{academy.established}</p><p>{academy.founder}<br />{academy.designation}</p></div>
-      <div>{nav.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</div>
-      <div><p>{c.address}</p>{c.phone && <p>{c.phone}</p>}{c.email && <p>{c.email}</p>}{c.social.map(s => <a key={s.url} href={s.url} rel="noopener">{s.label}</a>)}</div></div>
-      <p className="copy">© {new Date().getFullYear()} {academy.name}. All rights reserved.</p></footer>
-    {box !== null && shown[box] && <div className="lb" role="dialog" aria-modal="true" aria-label="Gallery image" onClick={() => setBox(null)}><button aria-label="Close" onClick={() => setBox(null)}>✕</button><img src={shown[box].src} alt={shown[box].alt} onClick={e => e.stopPropagation()} /></div>}
-  </>)
-}
+const pages = [
+  { path:'/about', label:'About Us', title:'About Sri Priyalaya', desc:'Discover our story, vision and approach to classical arts.' },
+  { path:'/activities', label:'Activities', title:'Classes & Activities', desc:'Explore the learning opportunities and artistic programmes at the academy.' },
+  { path:'/journey', label:'Our Journey', title:'A Journey Since 1996', desc:'Milestones, memories and moments in our continuing story.' },
+  { path:'/gallery', label:'Gallery', title:'Moments in Motion', desc:'A glimpse into performances, celebrations and learning.' },
+  { path:'/events', label:'Events', title:'Events & Updates', desc:'Celebrations, workshops and academy announcements.' },
+  { path:'/contact', label:'Contact', title:'We Would Love to Hear From You', desc:'Connect with the academy for classes, enquiries and collaborations.' },
+]
+const nav = [{path:'/',label:'Home'},...pages]
+const Title = ({t,light=false}:{t:string;light?:boolean}) => <div className={'title'+(light?' light':'')}><h2>{t}</h2><span className="orn">❖</span></div>
+const Explore = ({to,children='Explore More'}:{to:string;children?:string}) => <a className="btn explore" href={to}>{children} <span>↗</span></a>
+function Header(){const [menu,setMenu]=useState(false);const [scrolled,setScrolled]=useState(false);useEffect(()=>{const f=()=>setScrolled(window.scrollY>16);f();window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f)},[]);return <header className={'hdr'+(scrolled?' scrolled':'')}><a href="/" className="brand"><img src={academy.logo} alt="Sri Priyalaya Arts Academy logo"/><span><b>Sri Priyalaya Arts Academy</b><small>Since 1996</small></span></a><button className="burger" aria-label="Toggle menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>☰</button><nav className={menu?'open':''}>{nav.map(n=><a key={n.path} href={n.path} onClick={()=>setMenu(false)}>{n.label}</a>)}</nav></header>}
+function Footer(){return <footer className="ftr"><div className="wrap fgrid"><div className="footer-brand"><img src={academy.logo} alt="Sri Priyalaya Arts Academy logo"/><h3>Sri Priyalaya Arts Academy</h3><p>Since 1996</p><p>{academy.founder}<br/>{academy.designation}</p></div><div><h4>Explore</h4>{nav.map(n=><a key={n.path} href={n.path}>{n.label}</a>)}</div><div><h4>Get in touch</h4><p>Call: <a href="tel:9994534222">9994534222</a></p><p>Email: <a href="mailto:sripriyalaya@gmail.com">sripriyalaya@gmail.com</a></p><a href="https://wa.me/919994532222" target="_blank" rel="noreferrer">Chat on WhatsApp ↗</a></div></div><p className="copy">© {new Date().getFullYear()} Sri Priyalaya Arts Academy. All rights reserved.</p></footer>}
+function PageHero({title,desc}:{title:string;desc:string}){return <section className="page-hero"><span className="eyebrow">SRI PRIYALAYA ARTS ACADEMY · SINCE 1996</span><h1>{title}</h1><p>{desc}</p><a href="/" className="crumb">Home / {title}</a></section>}
+function ContactPage(){return <><PageHero title="Contact the Academy" desc="Every artistic journey begins with a conversation. We look forward to hearing from you."/><section className="sec"><div className="wrap contact-layout"><div className="contact-copy"><span className="eyebrow">LET'S CONNECT</span><h2>Begin your journey with us.</h2><p>For class enquiries, admissions and other information, please reach out through any of the channels below.</p><div className="contact-cards"><a className="contact-card" href="tel:9994534222"><span className="contact-icon">☎</span><span><small>CALL US</small><strong>99945 32222</strong></span><b>↗</b></a><a className="contact-card" href="https://wa.me/919994532222" target="_blank" rel="noreferrer"><span className="contact-icon">◉</span><span><small>WHATSAPP</small><strong>Message the Academy</strong></span><b>↗</b></a><a className="contact-card" href="mailto:sripriyalaya@gmail.com"><span className="contact-icon">✉</span><span><small>EMAIL</small><strong>sripriyalaya@gmail.com</strong></span><b>↗</b></a></div></div><div className="contact-form-wrap"><span className="eyebrow">SEND AN ENQUIRY</span><h2>How can we help?</h2><form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="contact"/><p hidden><input name="bot-field"/></p><label>Your name<input name="name" placeholder="Enter your full name" required/></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required/></label><label>Phone number<input name="phone" type="tel" placeholder="Your contact number"/></label><label>Your message<textarea name="message" rows={4} placeholder="Tell us what you would like to know..." required/></label><button className="btn">Send Enquiry <span>→</span></button></form></div></div></section></>}
+function AboutPage(){return <><PageHero title="About Our Academy" desc="Rooted in tradition. Nurtured through dedication. Inspired by the arts."/><section className="sec"><div className="wrap"><Title t="Our Story"/><p className="page-intro">{about.history}</p><div className="grid">{[['Our Vision',about.vision],['Our Mission',about.mission],['Teaching Philosophy',about.philosophy],['Our Values',about.values],['Artistic Approach',about.approach]].map(([t,d])=><article className="card" key={t}><span className="card-mark">✦</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section><section className="sec dark"><div className="wrap founder-panel"><div className="founder-seal"><img src={academy.logo} alt="Academy crest"/></div><div><span className="eyebrow">FOUNDER & DIRECTOR</span><h2>{academy.founder}</h2><p>{academy.qualifications}</p><p>{academy.designation}</p><p className="since">Guiding the academy's artistic journey since 1996.</p></div></div></section></>}
+function ActivitiesPage(){return <><PageHero title="Classes & Activities" desc="A space to learn, practise, create and perform."/><section className="sec"><div className="wrap">{activities.map((a,i)=><article className={'row'+(i%2?' rev':'')} key={i}><div className="row-image"><img src={a.photo} alt={a.name}/></div><div><span className="eyebrow">LEARN · PRACTISE · PERFORM</span><h2>{a.name}</h2><p>{a.description}</p>{a.info&&<p className="note">{a.info}</p>}</div></article>)}</div></section></>}
+function JourneyPage(){return <><PageHero title="Our Journey" desc="A story of dedication, artistry and cultural preservation."/><section className="sec dark"><div className="wrap"><Title t="Years of Excellence" light/><div className="timeline">{journey.map((j,i)=><article key={i}><span className="yr">{j.year}</span><h3>{j.title}</h3><p>{j.text}</p><img src={j.photo} alt={j.title}/></article>)}</div></div></section></>}
+function GalleryPage(){const [cat,setCat]=useState('All');const [box,setBox]=useState<number|null>(null);const shown=gallery.filter(g=>cat==='All'||g.category===cat);return <><PageHero title="Gallery" desc="A glimpse into the rhythm, discipline and joy of our academy."/><section className="sec"><div className="wrap"><div className="filters">{['All',...galleryCategories].map(k=><button key={k} className={cat===k?'on':''} onClick={()=>setCat(k)}>{k}</button>)}</div><div className="masonry">{shown.map((g,i)=><button className="ph" key={i} onClick={()=>setBox(i)}><img src={g.thumb} alt={g.alt}/></button>)}</div>{videos.length>0&&<div className="vids">{videos.map(v=><a className="btn" key={v.id} href={'https://youtube.com/watch?v='+v.id} target="_blank" rel="noreferrer">{v.title} ↗</a>)}</div>}</div></section>{box!==null&&shown[box]&&<div className="lb" role="dialog" aria-modal="true" onClick={()=>setBox(null)}><button onClick={()=>setBox(null)}>✕</button><img src={shown[box].src} alt={shown[box].alt} onClick={e=>e.stopPropagation()}/></div>}</>}
+function EventsPage(){return <><PageHero title="Events & Updates" desc="Celebrating learning, performance and our shared cultural heritage."/><section className="sec"><div className="wrap grid">{events.map((e,i)=><article className="card event-card" key={i}><img src={e.photo} alt={e.title}/><span className="yr">{e.date}</span><h3>{e.title}</h3><p>{e.description}</p>{e.info&&<p>{e.info}</p>}</article>)}</div></section></>}
+function Home(){const features=[{to:'/about',title:'About the Academy',desc:'Learn about our story, vision, values and the people who guide our journey.'},{to:'/activities',title:'Classes & Activities',desc:'Discover the art forms, classes and programmes offered at the academy.'},{to:'/journey',title:'Our Journey',desc:'Explore the milestones and memories since our beginnings in 1996.'},{to:'/gallery',title:'Gallery',desc:'Experience performances, celebrations and special moments.'},{to:'/events',title:'Events & Updates',desc:'Stay connected with upcoming programmes and academy happenings.'}];return <><section className="hero" style={{backgroundImage:`linear-gradient(115deg,rgba(31,21,45,.88),rgba(48,33,63,.65)),url(${academy.hero})`}}><div className="hero-glow"/><div className="frame"><img className="hero-logo" src={academy.logo} alt="Sri Priyalaya Arts Academy logo"/><p className="eyebrow">A LEGACY OF ARTISTIC EXCELLENCE · SINCE 1996</p><h1>Sri Priyalaya<br/>Arts Academy</h1><p className="lead">{academy.headline}</p><p>{academy.intro}</p><div className="founder-intro"><strong>{academy.founder}</strong><span>{academy.qualifications}</span><span>{academy.designation}</span></div><div className="btns"><Explore to="/about">Discover the Academy</Explore><a className="btn ghost" href="/contact">Contact Us</a></div></div></section><div className="ticker"><div className="ticker-track"><span>BHARATANATYAM ✦ CULTURE ✦ CREATIVITY ✦ TRADITION ✦ EXPRESSION ✦ </span><span>BHARATANATYAM ✦ CULTURE ✦ CREATIVITY ✦ TRADITION ✦ EXPRESSION ✦ </span></div></div><section className="sec intro"><div className="wrap two"><img src={academy.introPhoto} alt="Sri Priyalaya Arts Academy"/><div><Title t="Welcome to Sri Priyalaya"/><p>{academy.intro}</p><Explore to="/about"/></div></div></section><section className="sec alt"><div className="wrap"><Title t="Explore Our Academy"/><div className="feature-grid">{features.map(f=><article className="feature-card" key={f.to}><span className="card-mark">✦</span><h3>{f.title}</h3><p>{f.desc}</p><Explore to={f.to}/></article>)}</div></div></section><section className="sec dark"><div className="wrap founder-home"><div><span className="eyebrow">FOUNDER & ARTISTIC DIRECTOR</span><h2>{academy.founder}</h2><p>{academy.qualifications}</p><p>{academy.designation}</p><Explore to="/about">Meet Our Founder</Explore></div><img src={academy.logo} alt="Sri Priyalaya Arts Academy crest"/></div></section><section className="sec contact-strip"><div className="wrap"><div><span className="eyebrow">HAVE A QUESTION?</span><h2>Let's begin a conversation.</h2><p>We would be happy to hear from you.</p></div><Explore to="/contact">Get in Touch</Explore></div></section></>}
+export default function App(){const path=window.location.pathname.replace(/\/$/,'')||'/';const page=pages.find(p=>p.path===path);let content;if(path==='/')content=<Home/>;else if(path==='/about')content=<AboutPage/>;else if(path==='/activities')content=<ActivitiesPage/>;else if(path==='/journey')content=<JourneyPage/>;else if(path==='/gallery')content=<GalleryPage/>;else if(path==='/events')content=<EventsPage/>;else if(path==='/contact')content=<ContactPage/>;else content=<><PageHero title="Page not found" desc="The page you are looking for may have moved."/><section className="sec"><Explore to="/">Return Home</Explore></section></>;useEffect(()=>{document.title=(page?.title||'Sri Priyalaya Arts Academy')+' | Sri Priyalaya Arts Academy';window.scrollTo(0,0)},[path]);useEffect(()=>{const els=document.querySelectorAll('.title,.card,.row,.feature-card,.contact-card,.contact-form-wrap,.founder-panel');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.1});els.forEach(e=>{e.classList.add('reveal');io.observe(e)});return()=>io.disconnect()},[path]);return <><Header/><main key={path}>{content}</main><Footer/></>}
