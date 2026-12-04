@@ -1,19 +1,19 @@
-:root{--violet:#282236;--rose:#C65D78;--gold:#E8C76F;--white:#F7F6F1;--ink:#2b2833;--head:'Cormorant Garamond',Georgia,serif;--body:Lato,'Segoe UI',sans-serif}
+:root{--violet:#30213F;--rose:#A88AAB;--gold:#F3D86B;--white:#FFF9E8;--ink:#292333;--head:'Cinzel',Georgia,serif;--body:'Lato','Segoe UI',sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;font-family:var(--body);background:var(--white);color:var(--ink);line-height:1.7}
 img{max-width:100%;height:auto;display:block}h1,h2,h3{font-family:var(--head);font-weight:600;margin:.2em 0}
 .hdr{position:sticky;top:0;z-index:20;background:var(--violet);border-bottom:3px solid var(--rose);display:flex;align-items:center;justify-content:space-between;padding:.5rem 1.2rem;flex-wrap:wrap}
-.brand{display:flex;gap:.7rem;align-items:center;color:var(--gold);text-decoration:none;font-family:var(--head);font-size:1.3rem}.brand span{display:flex;flex-direction:column;line-height:1.1}.brand small{color:#e9c7d1;font-size:.8rem;letter-spacing:.2em}
+.brand{display:flex;gap:.85rem;align-items:center;color:var(--gold);text-decoration:none;font-family:var(--head);font-size:1.12rem;letter-spacing:.035em}.brand img{width:48px;height:66px;object-fit:contain;flex:none}.brand b{max-width:360px}.brand small{font-family:var(--body);letter-spacing:.16em;font-size:.72rem;color:var(--gold);margin-top:.35rem}.brand span{display:flex;flex-direction:column;line-height:1.1}.brand small{color:#e9c7d1;font-size:.8rem;letter-spacing:.2em}
 nav a{color:#eee;text-decoration:none;padding:.5rem .7rem;font-size:.95rem;border-bottom:2px solid transparent}nav a:hover,nav a.on{color:var(--gold);border-color:var(--rose)}
 .burger{display:none;background:none;border:0;color:var(--gold);font-size:1.8rem}
 @media(max-width:860px){.burger{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}}
 .hero{background-size:cover;background-position:center;padding:5rem 1rem;color:#fff;text-align:center}
-.frame{max-width:720px;margin:auto;border:1px solid var(--gold);outline:1px solid var(--rose);outline-offset:6px;padding:2.5rem 1.5rem}.frame img{margin:0 auto}
+.frame{max-width:720px;margin:auto;border:1px solid var(--gold);outline:1px solid var(--rose);outline-offset:6px;padding:2.5rem 1.5rem}.frame img{margin:0 auto;object-fit:contain;max-height:142px;width:auto}.founder-intro{display:grid;gap:.25rem;margin:1.5rem auto 0;padding-top:1.1rem;border-top:1px solid #f3d86b70;max-width:540px;color:#fff9e8}.founder-intro strong{font-family:var(--head);font-size:1.22rem;color:var(--gold);letter-spacing:.04em}.founder-intro span{font-size:.92rem;letter-spacing:.025em}
 h1{font-size:clamp(2rem,5vw,3rem);color:var(--gold)}.lead{font-family:var(--head);font-size:1.5rem;font-style:italic;color:#f1d6de}
 .btns{display:flex;gap:.8rem;flex-wrap:wrap;margin:1rem 0;justify-content:center}
 .btn{background:var(--rose);color:#fff;padding:.7rem 1.4rem;border:1px solid var(--rose);text-decoration:none;cursor:pointer;font:inherit}.btn:hover{background:var(--violet);border-color:var(--gold)}
 .btn.ghost{background:transparent;border-color:var(--gold);color:var(--gold)}.btn.ghost.dk{color:var(--violet);border-color:var(--violet)}
-.sec{padding:4rem 1rem}.alt{background:#efeadf}.dark{background:var(--violet);color:#eee}
+.sec{padding:4rem 1rem}.alt{background:#F4EEDC}.dark{background:var(--violet);color:#eee}
 .wrap{max-width:1100px;margin:auto}.narrow{max-width:640px;text-align:center}
 .title{text-align:center;margin-bottom:2rem}.title h2{font-size:2.2rem;color:var(--violet)}.light h2{color:var(--gold)}.orn{color:var(--rose)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
@@ -80,3 +80,7 @@ input,textarea{border-radius:3px;transition:border-color .2s ease,box-shadow .2s
 @media(max-width:860px){.hdr{backdrop-filter:blur(12px)}nav{padding:.7rem 0}nav a{padding:.65rem .8rem}.hero{background-attachment:scroll;min-height:540px}.hero-glow{width:85vw}.sec{padding:4rem 1rem}}
 @media(max-width:760px){.row{gap:1.2rem;margin-bottom:3rem}.row-image{order:0!important}.sec{padding:3.6rem 1rem}.frame{padding:2rem 1.2rem}.hero{min-height:500px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Brand identity: midnight violet, warm ivory and the academy's golden crest */
+.hdr{border-bottom-color:var(--gold)}.hero{background-color:#21172f}.frame{border-color:var(--gold);outline-color:#A88AAB}.title h2{color:var(--violet)}.ticker{background:#4A3658;color:#FFF9E8}.btn{background:#74516F;border-color:#A88AAB}.btn:hover{background:#30213F;border-color:var(--gold)}.card{background:#fffdf5}.alt{background:#F4EEDC}.ftr{border-top-color:var(--gold)}
+@media(max-width:760px){.brand{font-size:.92rem}.brand img{width:40px;height:56px}.brand b{max-width:230px}.founder-intro span{font-size:.84rem}}
