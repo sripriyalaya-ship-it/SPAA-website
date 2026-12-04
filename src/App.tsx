@@ -22,28 +22,54 @@ export default function App() {
     nav.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el) })
     return () => io.disconnect()
   }, [])
+
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (box === null) return
+    const targets = document.querySelectorAll('.title,.intro .two > *, .card,.row,.timeline article,.ph,.vid,.filters')
+    const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible')
+        reveal.unobserve(entry.target)
+      }
+    }), { threshold: 0.12, rootMargin: '0px 0px -35px 0px' })
+    targets.forEach(el => { el.classList.add('reveal'); reveal.observe(el) })
+    return () => reveal.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const header = document.querySelector('.hdr')
+    const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 16)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (box === null) return
       if (e.key === 'Escape') setBox(null)
       if (e.key === 'ArrowRight') setBox((box + 1) % shown.length)
-      if (e.key === 'ArrowLeft') setBox((box - 1 + shown.length) % shown.length) }
-    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
+      if (e.key === 'ArrowLeft') setBox((box - 1 + shown.length) % shown.length)
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
   }, [box, shown.length])
 
   const c = contact
   return (<>
     <header className="hdr"><a href="#home" className="brand"><img src={academy.logo} width="48" height="48" alt="SPAA logo" /><span><b>{academy.name}</b><small>{academy.short}</small></span></a>
-      <button className="burger" aria-label="Menu" onClick={() => setMenu(!menu)}>☰</button>
+      <button className="burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
       <nav className={menu ? 'open' : ''}>{nav.map(([id, l]) => <a key={id} href={`#${id}`} className={active === id ? 'on' : ''} onClick={() => setMenu(false)}>{l}</a>)}</nav></header>
     <main>
-      <section id="home" className="hero" style={{ backgroundImage: `linear-gradient(rgba(40,34,54,.82),rgba(40,34,54,.9)),url(${academy.hero})` }}>
-        <div className="frame"><img src={academy.logo} width="90" height="90" alt="" /><h1>{academy.name}</h1><p className="lead">{academy.headline}</p><p>{academy.intro}</p>
-          <div className="btns"><a className="btn" href="#about">Explore Our Academy</a><a className="btn ghost" href="#contact">Contact Us</a></div></div></section>
+      <section id="home" className="hero" style={{ backgroundImage: `linear-gradient(115deg,rgba(24,19,37,.82),rgba(40,34,54,.58)),url(${academy.hero})` }}>
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="frame"><img src={academy.logo} width="90" height="90" alt="" /><p className="eyebrow">THE ART OF EXPRESSION · THE GRACE OF TRADITION</p><h1>{academy.name}</h1><p className="lead">{academy.headline}</p><p>{academy.intro}</p>
+          <div className="btns"><a className="btn" href="#about">Explore Our Academy <span aria-hidden="true">↗</span></a><a className="btn ghost" href="#contact">Contact Us</a></div></div></section>
+      <div className="ticker" aria-label="Academy disciplines"><div className="ticker-track"><span>BHARATANATYAM <i>✦</i> CULTURE <i>✦</i> CREATIVITY <i>✦</i> TRADITION <i>✦</i> EXPRESSION <i>✦</i> </span><span aria-hidden="true">BHARATANATYAM <i>✦</i> CULTURE <i>✦</i> CREATIVITY <i>✦</i> TRADITION <i>✦</i> EXPRESSION <i>✦</i> </span></div></div>
       <section className="sec intro"><div className="wrap two"><img src={academy.introPhoto} width="600" height="400" loading="lazy" alt="Academy photograph" /><div><Title t="Welcome" /><p>{academy.intro}</p></div></div></section>
       <section id="about" className="sec alt"><div className="wrap"><Title t="About Us" />
-        <div className="grid">{([['Our Story',about.history],['Vision',about.vision],['Mission',about.mission],['Teaching Philosophy',about.philosophy],['Values',about.values],['Artistic Approach',about.approach]] as const).map(([h, t]) => <article key={h} className="card"><h3>{h}</h3><p>{t}</p></article>)}</div></div></section>
+        <div className="grid">{([['Our Story',about.history],['Vision',about.vision],['Mission',about.mission],['Teaching Philosophy',about.philosophy],['Values',about.values],['Artistic Approach',about.approach]] as const).map(([h, t]) => <article key={h} className="card"><span className="card-mark">✦</span><h3>{h}</h3><p>{t}</p></article>)}</div></div></section>
       <section id="activities" className="sec"><div className="wrap"><Title t="Activities & Classes" />
-        {activities.map((a, i) => <article key={i} className={'row' + (i % 2 ? ' rev' : '')}><img src={a.photo} width="600" height="400" loading="lazy" alt={a.name} /><div><h3>{a.name}</h3><p>{a.description}</p>{a.info && <p className="note">{a.info}</p>}</div></article>)}</div></section>
+        {activities.map((a, i) => <article key={i} className={'row' + (i % 2 ? ' rev' : '')}><div className="row-image"><img src={a.photo} width="600" height="400" loading="lazy" alt={a.name} /></div><div><span className="eyebrow">LEARN · PRACTISE · PERFORM</span><h3>{a.name}</h3><p>{a.description}</p>{a.info && <p className="note">{a.info}</p>}</div></article>)}</div></section>
       <section id="journey" className="sec dark"><div className="wrap"><Title t="Our Journey & Achievements" light />
         <div className="timeline">{journey.map((j, i) => <article key={i}><span className="yr">{j.year}</span><h3>{j.title}</h3><p>{j.text}</p><img src={j.photo} width="600" height="400" loading="lazy" alt={j.title} /></article>)}</div></div></section>
       <section id="gallery" className="sec"><div className="wrap"><Title t="Gallery" />
@@ -57,12 +83,12 @@ export default function App() {
         <div className="btns">{c.phone && <a className="btn" href={`tel:${c.phone}`}>Call {c.phone}</a>}{c.email && <a className="btn" href={`mailto:${c.email}`}>{c.email}</a>}
           {c.whatsapp && <a className="btn" href={`https://wa.me/${c.whatsapp}`}>WhatsApp</a>}{c.mapsUrl && <a className="btn ghost dk" href={c.mapsUrl}>Directions</a>}</div>
         <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="contact" /><p hidden><input name="bot-field" /></p>
-          <input name="name" placeholder="Your name" required /><input name="email" type="email" placeholder="Email" required /><textarea name="message" rows={4} placeholder="Message" required /><button className="btn">Send</button></form></div></section>
+          <input name="name" placeholder="Your name" required /><input name="email" type="email" placeholder="Email" required /><textarea name="message" rows={4} placeholder="Message" required /><button className="btn">Send Message <span aria-hidden="true">→</span></button></form></div></section>
     </main>
     <footer className="ftr"><div className="wrap fgrid"><div><img src={academy.logo} width="56" height="56" alt="" /><h3>{academy.name}</h3><p>{academy.intro}</p></div>
       <div>{nav.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</div>
       <div><p>{c.address}</p>{c.phone && <p>{c.phone}</p>}{c.email && <p>{c.email}</p>}{c.social.map(s => <a key={s.url} href={s.url} rel="noopener">{s.label}</a>)}</div></div>
       <p className="copy">© {new Date().getFullYear()} {academy.name}. All rights reserved.</p></footer>
-    {box !== null && shown[box] && <div className="lb" onClick={() => setBox(null)}><button aria-label="Close">✕</button><img src={shown[box].src} alt={shown[box].alt} /></div>}
+    {box !== null && shown[box] && <div className="lb" role="dialog" aria-modal="true" aria-label="Gallery image" onClick={() => setBox(null)}><button aria-label="Close" onClick={() => setBox(null)}>✕</button><img src={shown[box].src} alt={shown[box].alt} onClick={e => e.stopPropagation()} /></div>}
   </>)
 }
