@@ -1,16 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" role="img" aria-labelledby="title">
-<title id="title">Sri Priyalaya Arts Academy crest — Since 1996</title>
-<defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FFF2A6"/><stop offset="1" stop-color="#E5B934"/></linearGradient></defs>
-<g fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round">
-<path d="M110 7v22M83 12l9 21M137 12l-9 21M59 29l18 16M161 29l-18 16M43 53l23 9M177 53l-23 9"/>
-<path d="M110 27c-18 0-31 12-31 27 0 11 8 18 17 18h28c9 0 17-7 17-18 0-15-13-27-31-27Z"/>
-<path d="M48 74 110 58l62 16-8 130-54 37-54-37Z" fill="#30213F"/>
-<path d="M61 87 110 75l49 12-7 108-42 29-42-29Z"/>
-<path d="M110 92c-8 0-13 6-13 13 0 5 3 9 8 11l-7 16-20 18 5 6 23-14 8-17 9 15 19 13 5-6-17-17-8-20c5-2 8-6 8-11 0-7-5-13-13-13Z" fill="url(#gold)" stroke="none"/>
-<path d="M102 130 85 156M116 130l18 27M103 119l-20-10M118 118l20-10" stroke-width="5"/>
-<path d="M54 213h112l-11 20H65Z" fill="#A88AAB" stroke="#F3D86B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" role="img" aria-labelledby="title desc">
+<title id="title">Sri Priyalaya Arts Academy logo</title><desc id="desc">Golden rising sun above a golden shield with a stylised reclining figure, magenta academy ribbon and Since 1996.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3a8"/><stop offset=".55" stop-color="#f4d34f"/><stop offset="1" stop-color="#c99522"/></linearGradient><linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ed2780"/><stop offset="1" stop-color="#a90f57"/></linearGradient></defs>
+<g stroke="#30213f" stroke-width="5" stroke-linejoin="round">
+<circle cx="180" cy="92" r="43" fill="url(#gold)" stroke="none"/>
+<g stroke="#edc94e" stroke-width="8" stroke-linecap="round"><path d="M180 9v35M125 23l19 31M75 58l31 19M285 58l-31 19M235 23l-19 31M50 112h40M270 112h40"/></g>
+<path d="M55 113 180 78l125 35-15 190-110 52L70 303Z" fill="url(#gold)"/>
+<path d="M75 128 180 100l105 28-13 161-92 44-92-44Z" fill="#ffdf62" stroke="#5a4634" stroke-width="3"/>
+<g fill="#f4d9bf" stroke="#5d5360" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M115 226c10-21 29-31 50-30 13-20 35-26 54-17 16 7 22 22 18 35l-12 13c18 4 31 14 38 27l-12 12c-21-9-38-13-56-10l-39 9c-18 5-35-1-47-13l-19-3 3-14Z"/>
+<path d="M162 202c-8-17-4-36 10-48 11-10 27-9 34 3 8 12 4 27-7 36l-18 13Z"/>
+<path d="M204 210c15-7 29-5 40 5M125 244l-24 18M220 260l26 13" fill="none"/>
+<path d="M160 154c-5-9-3-18 4-24 7-7 18-5 23 3" fill="none"/>
 </g>
-<text x="110" y="227" text-anchor="middle" fill="#FFF9E8" font-family="Georgia,serif" font-size="11" font-weight="bold">SRI PRIYALAYA</text>
-<text x="110" y="240" text-anchor="middle" fill="#FFF9E8" font-family="Georgia,serif" font-size="10">ARTS ACADEMY</text>
-<text x="110" y="270" text-anchor="middle" fill="#30213F" font-family="Georgia,serif" font-size="18">Since 1996</text>
+<path d="M58 298c28 12 48 4 67-5 22 14 43 17 55 8 20 11 42 11 61-1 19 12 40 14 61 0l-11 60-45 35-66-25-64 25-45-35Z" fill="url(#pink)" stroke="#3d1934" stroke-width="5"/>
+<path d="M58 298c-20 14-29 35-23 57 16-2 30-9 42-22M302 298c20 14 29 35 23 57-16-2-30-9-42-22" fill="url(#pink)" stroke="#3d1934" stroke-width="5"/>
+</g>
+<text x="180" y="333" text-anchor="middle" fill="#fff7e9" font-family="Georgia,serif" font-size="19" font-weight="bold" letter-spacing="1">SRI PRIYALAYA</text>
+<text x="180" y="356" text-anchor="middle" fill="#fff7e9" font-family="Georgia,serif" font-size="15" letter-spacing="2">ARTS ACADEMY</text>
+<text x="180" y="424" text-anchor="middle" fill="#30213f" font-family="Georgia,serif" font-size="28" font-weight="bold">Since 1996</text>
 </svg>
